@@ -1,0 +1,39 @@
+// Ruta brand: the cool grey of a loading yard, port navy for ink, signal orange for the one thing that matters.
+deck page 1920 1080 font "Archivo" color #12263A fill #E8EAE6 accent #FF6A13
+
+let concrete = #E8EAE6
+let navy = #12263A
+let orange = #FF6A13
+// Orange for words and figures on the light ground, dark enough to read.
+let signal = #E0560F
+let steel = #5E6C79
+let lane = #BCC3C9
+let paper = #FFFFFF
+
+// The title of a content slide: same place, size and weight everywhere.
+def title(words, tint = navy)
+  text words size 84 weight 700 tracking -0.03 leading 1.04 max_w 1500 color tint
+
+// Bottom row of every slide: the wordmark and the page.
+def footer(tint = steel)
+  row align between valign middle
+    text "ruta" size 30 weight 700 tracking -0.02 color tint
+    text "{slide_number} / {slide_count}" size 22 font "JetBrains Mono" color tint
+
+// A small caption in the manifest face.
+def tag(words, tint = steel)
+  text words size 24 font "JetBrains Mono" color tint
+
+// A route: a dashed road with round stops spread along it; the last one, the destination, is orange.
+def route(stops, tint, road, d = 44)
+  stack h d
+    line place middle h 6 stroke road 6 dash 2 22
+    row align between valign middle
+      for i in range(stops)
+        ellipse w d h d fill if(i == stops - 1, orange, tint)
+
+// A figure with its label under it.
+def figure(value, label, tint = navy, big = 120, note = steel)
+  column gap 8
+    text value size big weight 700 tracking -0.04 leading 1 color tint
+    text label size 32 leading 1.25 color note

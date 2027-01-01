@@ -1,0 +1,178 @@
+use "ostrica-brand.tela"
+
+// 1. Title
+slide fill abyss color pearl padding 100 120
+  stack grow 1 valign middle
+    ghostbars place bottom_right
+    text "Ostrica" size 34 weight bold color mist place top_left
+    text "How we cut our\ncloud bill by *41%*\nwithout slowing down" size 96 weight bold leading 1.05 tracking -0.025 place left
+
+// 2. The two bills
+slide padding 100 120 160
+  title "The monthly bill fell by 41% in six months"
+  row grow 1 gap 56 valign middle
+    column gap 6
+      text "January 2026" size 32 color muted
+      text "$612k" size 140 weight bold font mono color brine tracking -0.04
+    row gap 0 valign middle
+      line w 110 h 6 color muted
+      poly [[0, 0], [1, 0.5], [0, 1]] closed w 34 h 44 fill muted
+    column gap 6
+      text "July 2026" size 32 color muted
+      text "$361k" size 140 weight bold font mono color brine tracking -0.04
+    space
+    column align center padding 36 56 fill chili radius 36
+      text "−41%" size 120 weight bold tracking -0.03 color abyss
+      text "251k less every month" size 30 weight medium color abyss
+  footer
+
+// 3. Bills by month
+slide padding 100 120 160 gap 8
+  title "The bill fell every month, January to July"
+  text "Monthly cloud bill, thousands of dollars" size 28 font mono color muted
+  plot grow 1 xrange -0.5 6.5 yrange 0 680 padding 30 0 70 0
+    poly [[-0.5, 612], [6.5, 612]] stroke mist 3 dash 14
+    for i, m in months
+      rect at i 0 i m.bill w 150 fill if(i == 6, chili, brine) radius 10
+      text "{m.bill}" at i m.bill place top padding 0 0 14 0 size 36 weight bold font mono
+      text m.month at i 0 place bottom padding 20 0 0 0 size 30 color muted
+    text "−251" at 6 486 size 48 weight bold font mono color chili place middle
+  footer
+
+// 4. Where it went
+let splits = table
+  name                     pct  start  tone
+  "Compute"                58   0      #0B2E33
+  "Storage"                17   58     #2E7D86
+  "Data transfer"          14   75     #9FB8B9
+  "Managed databases"      11   89     #D8DFDB
+
+slide padding 100 120 160
+  title "Compute was 58% of the January bill"
+  row grow 1 gap 140 valign middle align center
+    stack w 560 h 560
+      for s in splits
+        arc w 560 h 560 from (s.start * 3.6 + 1) to ((s.start + s.pct) * 3.6 - 1) thick 110 fill s.tone
+      column place center align center
+        text "$612k" size 72 weight bold font mono
+        text "January bill" size 30 color muted
+    column gap 30
+      for s in splits
+        row gap 28 valign middle
+          rect w 36 h 36 radius 10 fill s.tone
+          text "{s.pct}%" size 68 weight bold font mono w 190
+          text s.name size 40
+  footer
+
+// 5. Four changes
+slide padding 100 120 160
+  title "Four changes took out 251k a month"
+  row grow 1 gap 110 valign middle
+    column grow 1 gap 44
+      for c in changes
+        column gap 12
+          text c.name size 38
+          row gap 24 valign middle
+            rect w (c.k / 98 * 76)% h 56 fill chili radius 10
+            text "${c.k}k" size 46 weight bold font mono
+    column w 440 gap 10
+      text "251k" size 150 weight bold font mono tracking -0.04 color chili
+      text "612k minus 361k, a month" size 32 color muted
+  footer
+
+// 6. Right-size
+slide padding 100 120 160 gap 34
+  title "Right-size containers from what they really use"
+  row gap 120 valign middle
+    hero "$98k"
+    text "**CPU**: the 95th percentile of use over 14 days, plus 20%.\n**Memory**: the peak over 14 days, plus 10%." size 34 leading 1.3 max_w 1100
+  column fill abyss radius 20 padding 40 52 gap 12
+    text "requests.cpu    = " font mono size 40 color mist
+      span "p95(cpu_used, 14 days)" color pearl
+      span " \* " color mist
+      span "1.2" color chili weight bold
+    text "requests.memory = " font mono size 40 color mist
+      span "max(memory_used, 14 days)" color pearl
+      span " \* " color mist
+      span "1.1" color chili weight bold
+  space
+  savedbar 0
+  footer
+
+// 7. Batch jobs
+slide padding 100 120 160
+  title "Move batch jobs to spare capacity"
+  row grow 1 gap 120 valign middle
+    hero "$71k"
+    route "Batch jobs" "Spare capacity"
+  savedbar 1
+  footer
+
+// 8. Old data
+slide padding 100 120 160
+  title "Delete snapshots and logs older than 90 days"
+  row grow 1 gap 120 valign middle
+    hero "$46k"
+    row grow 1 gap 6
+      column grow 3 gap 16
+        rect h 80 fill brine radius 12
+        row align between
+          text "today" size 30 font mono color muted
+          text "90 days" size 30 font mono color muted
+      column grow 7 gap 16
+        rect h 80 fill chili radius 12
+        text "deleted" size 30 font mono color muted place right
+  savedbar 2
+  footer
+
+// 9. Edge
+slide padding 100 120 160
+  title "Cache images at the edge"
+  row grow 1 gap 120 valign middle
+    hero "$36k"
+    route "Image requests" "Edge cache"
+  savedbar 3
+  footer
+
+// 10. What did not work
+slide fill abyss color pearl padding 100 120 160
+  title "The one thing that did not work"
+  column grow 1 valign middle gap 70
+    text "We moved the main database to a cheaper engine." size 60 leading 1.15 max_w 1700
+    row gap 140
+      column
+        text "2 weeks" size 150 weight bold font mono tracking -0.04
+        text "then we rolled it back" size 36 color mist
+      column
+        text "3 incidents" size 150 weight bold font mono tracking -0.04
+        text "in those two weeks" size 36 color mist
+  footer mist
+
+// 11. Latency
+slide padding 100 120 160
+  title "Latency did not move"
+  column grow 1 valign middle gap 20
+    row gap 30 valign bottom
+      text "180" size 300 weight bold font mono color brine tracking -0.05 leading 1
+      text "ms" size 110 weight bold font mono color brine padding 0 0 40 0
+    text "Order page, 95th percentile. It stayed at 180 ms." size 40 color muted
+  footer
+
+// 12. Lessons
+slide padding 100 120 160
+  title "What we would tell you to do"
+  column grow 1 valign middle gap 0
+    text "Measure for a week before you change anything." size 68 weight bold leading 1.1 padding 40 0
+    line h 2 color shell
+    text "Change one thing at a time." size 68 weight bold leading 1.1 padding 40 0
+    line h 2 color shell
+    text "Put the bill on the team's dashboard." size 68 weight bold leading 1.1 padding 40 0
+  footer
+
+// 13. Close
+slide fill abyss color pearl padding 100 120
+  stack grow 1 valign middle
+    ghostbars place bottom_right
+    column place left gap 36
+      text "*41%* less.\nSame 180 ms." size 130 weight bold leading 1.02 tracking -0.03
+      text "$612k to $361k a month" size 44 font mono color mist

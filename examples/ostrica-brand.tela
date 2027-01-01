@@ -1,0 +1,56 @@
+// Ostrica: deep sea teal on pearl; chili is kept for money saved.
+deck page 1920 1080 font "Space Grotesk" color #0B2E33 fill #F2F4F1 accent #F2542D
+
+let abyss = #0B2E33
+let pearl = #F2F4F1
+let shell = #D8DFDB
+let brine = #2E7D86
+let chili = #F2542D
+let muted = #4F6668
+let mist = #9FB8B9
+let mono = "JetBrains Mono"
+
+let months = csv("ostrica-months.csv")
+
+let changes = table
+  name                                   k
+  "Right-size containers"                98
+  "Batch jobs on spare capacity"         71
+  "Delete old snapshots and logs"        46
+  "Cache images at the edge"             36
+
+def title(words)
+  text words size 64 weight bold leading 1.08 tracking -0.02 max_w 1500
+
+def footer(c = muted)
+  row at 120 960 w 1680 align between
+    text "Ostrica" size 26 weight bold color c
+    text "{slide_number} / {slide_count}" size 26 font mono color c
+
+// The saved bar: every change is a share of the 251k saved each month.
+def savedbar(active)
+  column gap 16
+    row gap 6 h 40
+      for i, c in changes
+        rect grow c.k fill if(i == active, chili, shell) radius 8
+    text "Share of the 251k saved every month" size 26 font mono color muted
+
+def ghostbars()
+  plot w 600 h 640 xrange -0.5 6.5 yrange 0 650
+    for i, m in months
+      rect at i 0 i m.bill w 64 fill if(i == 6, chili, alpha(brine, 0.6)) radius 8
+
+def hero(value)
+  column gap 4
+    text value size 150 weight bold font mono color chili tracking -0.04
+    text "saved every month" size 34 color muted
+
+// Two boxes joined by an arrow: from -> to.
+def route(origin, target)
+  row gap 32 valign middle
+    column w 420 h 240 align center valign middle fill abyss radius 24
+      text origin size 44 weight bold color pearl
+    line w 90 h 6 color muted
+    poly [[0, 0], [1, 0.5], [0, 1]] closed w 34 h 44 fill muted
+    column w 420 h 240 align center valign middle stroke brine 5 dash 18 radius 24
+      text target size 44 weight bold

@@ -1,0 +1,49 @@
+<!-- The README banner (docs/images/banner.png): open this page in a browser at 1600x560 and save a screenshot of .card (transparent outside the card). It loads Inter from Google Fonts. -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: transparent; }
+  .card {
+    width: 1600px; height: 560px; box-sizing: border-box; border-radius: 28px; overflow: hidden; position: relative;
+    background: #151518; border: 1px solid #36363c; font-family: Inter, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .glow {
+    position: absolute; left: 50%; top: 40px; width: 1100px; height: 420px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(143, 99, 245, 0.20), rgba(90, 47, 201, 0.06) 60%, rgba(21, 21, 24, 0) 100%);
+  }
+  .mark { position: relative; display: flex; align-items: center; gap: 22px; }
+  .mark svg { width: 160px; height: 160px; }
+  .name { font-weight: 600; font-size: 132px; letter-spacing: -4px; line-height: 1; color: #eceae3; }
+  .name span { color: #a98bff; }
+  h1 { position: relative; margin: 44px 0 0; font-size: 46px; font-weight: 600; color: #eceae3; letter-spacing: -0.5px; }
+  p { position: relative; margin: 16px 0 0; font-size: 28px; line-height: 1.5; color: #a29f96; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="glow"></div>
+  <div class="mark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="16 32 170 170">
+      <defs>
+        <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="40" y1="52" x2="170" y2="184">
+          <stop offset="0" stop-color="#C9B2FF"/><stop offset="0.5" stop-color="#8F63F5"/><stop offset="1" stop-color="#5A2FC9"/>
+        </linearGradient>
+        <clipPath id="body"><path d="M 96 52 C 142 40 182 78 176 126 C 171 166 134 190 94 184 C 66 180 44 172 24 150 C 34 150 42 144 44 132 C 46 92 62 60 96 52 Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#body)" fill="url(#skin)">
+        <rect x="14" y="40" width="150" height="78" rx="10" opacity="0.5"/>
+        <rect x="30" y="74" width="150" height="78" rx="10" opacity="0.75"/>
+        <rect x="46" y="108" width="150" height="86" rx="10"/>
+      </g>
+    </svg>
+    <div class="name">mango <span>tela</span></div>
+  </div>
+  <h1>A slide language for AI agents</h1>
+  <p>The agent writes text and the compiler turns it into slides.<br>A visual editor lets you adjust them by hand.</p>
+</div>
+</body>
+</html>

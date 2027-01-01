@@ -1,0 +1,220 @@
+// Ruta seed pitch.
+use "ruta-brand.tela"
+
+let months = table
+  month  revenue
+  "Jan"  9
+  "Feb"  12
+  "Mar"  15
+  "Apr"  19
+  "May"  22
+  "Jun"  26
+  "Jul"  29
+  "Aug"  31
+  "Sep"  38
+
+let times = table
+  who          minutes  tint
+  "Before"     47       lane
+  "With Ruta"  11       orange
+
+let rivals = table
+  name                              gap
+  "Transport management systems"    "Too heavy for small brokers."
+  "Load boards"                     "No automation."
+  "Spreadsheets"                    "What most brokers use today."
+
+let team = table
+  initials  name            role   note
+  "LF"      "Lucía Ferrer"  "CEO"  "Nine years as a freight broker."
+  "TR"      "Tomás Ribeiro" "CTO"  "Built the routing system of a delivery company."
+
+// 1 Cover
+slide padding 100 fill navy color paper
+  notes "Good morning. We are Lucía and Tomás, and Ruta is software for the brokers who move freight between regional towns."
+  text "ruta" size 300 weight 900 tracking -0.05 leading 0.9
+  text "Software for regional freight brokers." size 64 weight 500 max_w 1100 leading 1.15 padding 36 0 0 0
+  space
+  route 2 paper steel
+  row align between padding 40 0 0 0
+    tag "Seed round" lane
+    tag "Lucía Ferrer, Tomás Ribeiro" lane
+
+// 2 Problem: volume
+slide padding 100 gap 56
+  notes "Every square is a load. A broker matches forty on a quiet day and three times as many on a busy one."
+  notes "All of it happens by phone and in a spreadsheet."
+  title "A regional broker matches 40 to 120 loads a day, by phone and spreadsheet."
+  grid 30 gap 10
+    for i in range(120)
+      rect ratio 1 radius 6 fill if(i < 40, navy, none) stroke if(i < 40, none, navy) 3
+  row gap 100
+    row gap 28 valign middle
+      rect w 36 h 36 radius 6 fill navy
+      figure "40" "loads on a quiet day" navy 110
+    row gap 28 valign middle
+      rect w 36 h 36 radius 6 stroke navy 3
+      figure "120" "loads on a busy one" navy 110
+  space
+  footer
+
+// 3 Problem: time
+slide padding 100 gap 28 fill orange
+  notes "Pause on the number. Three and a half hours a day of one person, spent finding trucks."
+  row grow 1 gap 80 valign middle
+    text "3.5" size 560 weight 900 tracking -0.06 leading 0.8 color navy
+    column gap 28
+      text "hours a day" size 96 weight 700 tracking -0.03 color navy
+      text "A dispatcher spends them on calls, looking for trucks." size 44 max_w 640 leading 1.25 color navy
+  row gap 16
+    for i in range(7)
+      rect grow 1 h 70 radius 8 fill navy
+  tag "Seven blocks of half an hour" navy
+  footer navy
+
+// 4 Solution
+let steps = table
+  verb       line
+  "Reads"    "The broker's emails and load boards."
+  "Proposes" "The three best carriers for each load."
+  "Books"    "With one click."
+slide padding 100
+  title "Ruta proposes the three best carriers for each load. One click books them."
+  space
+  stack
+    line at 28 25 w 1692 h 6 stroke lane 6 dash 2 22
+    row gap 60
+      for s in steps
+        column grow 1 gap 28
+          ellipse w 56 h 56 fill if(s.verb == "Books", orange, navy)
+          text s.verb size 110 weight 700 tracking -0.04 padding 30 0 0 0
+          text s.line size 44 leading 1.25 color steel
+  space
+  footer
+
+// 5 Results
+slide padding 100 gap 56
+  notes "The pilot brokers cover a load in eleven minutes instead of forty-seven."
+  notes "Empty kilometres fall by eighteen percent, because the trucks we propose are already near the load."
+  title "Loads get covered in 11 minutes, not 47."
+  row grow 1 gap 56
+    column grow 3 gap 56 valign middle
+      tag "Time to cover a load"
+      for t in times
+        column gap 14
+          text t.who size 40 weight 500
+          stack h 150 valign middle
+            rect w (t.minutes / 47 * 100)% h 100% radius 14 fill t.tint
+            text size 72 weight 700 color navy place left padding 0 0 0 36
+              span "{t.minutes}"
+              span " min" size 36 weight 500
+    column grow 2 padding 56 gap 12 valign middle fill navy radius 24
+      text "−18%" size 220 weight 900 tracking -0.05 leading 1 color orange
+      text "empty kilometres" size 44 color paper
+  footer
+
+// 6 Traction
+slide padding 100 gap 36
+  notes "Fourteen brokers pay today. Revenue has grown every month since January."
+  title "Monthly revenue is up more than fourfold since January."
+  row grow 1 gap 80
+    column grow 1 gap 16
+      tag "Revenue by month, 2026, thousands of euros"
+      plot grow 1 xrange -0.6 8.6 yrange 0 42 padding 40 0 56 0
+        for i, r in months
+          rect at i 0 i r.revenue w 100 radius 6 fill if(i == 8, orange, navy)
+          text "{r.revenue}" at i r.revenue place top padding 0 0 12 0 size 30 font "JetBrains Mono" weight 700
+          text r.month at i 0 place bottom padding 18 0 0 0 size 26 font "JetBrains Mono" color steel
+    column w 460 gap 56 valign middle
+      figure "14" "brokers paying" navy 200
+      column gap 8
+        figure "€38,000" "monthly recurring revenue" signal 96
+        tag "was €9,000 in January 2026"
+  footer
+
+// 7 Market
+slide padding 100 gap 44
+  title "A 66 million euro a year market across Spain, Portugal and Italy."
+  row gap 36 valign middle
+    figure "2,300" "regional freight brokers" navy 110
+    text "×" size 80 color steel
+    figure "€2,400" "a month for an average broker" navy 110
+    text "×" size 80 color steel
+    figure "12" "months" navy 110
+    text "=" size 80 color steel
+    figure "€66M" "a year" signal 110
+  plot h 340 xrange 0 2300 yrange 0 1 padding 90 0
+    rect at 0 0 2300 1 radius 10 fill lane
+    rect at 0 0 120 1 radius 10 fill orange
+    rect at 0 0 14 1 radius 4 fill navy
+    text "14 paying today" at 14 1 place top_right size 26 font "JetBrains Mono" weight 700
+    text "120 in 18 months" at 120 0 place bottom_right size 26 font "JetBrains Mono" weight 700
+    text "2,300 regional brokers" at 2300 1 place top_left size 26 font "JetBrains Mono" color steel
+  footer
+
+// 8 Competition
+slide padding 100 gap 36
+  title "The options today are too heavy, not automated, or a spreadsheet."
+  table [4, 5] valign middle
+    row color steel size 24 font "JetBrains Mono"
+      text "Alternative" padding 0 24 18 24
+      text "Where it falls short" padding 0 24 18 24
+    line stroke navy 3
+    for c in rivals
+      row
+        text c.name size 40 weight 700 padding 28 24
+        text c.gap size 40 padding 28 24
+      line stroke lane 2
+    row fill navy color paper radius 14
+      text "ruta" size 52 weight 900 color orange padding 28 24
+      text "Reads emails and load boards, proposes the three best carriers, books with one click." size 40 padding 28 24 leading 1.2
+  space
+  footer
+
+// 9 Team
+slide padding 100 gap 28
+  title "A broker who lived the problem, an engineer who built routing."
+  space
+  row gap 80 valign stretch
+    for i, p in team
+      if i > 0
+        rect w 3 fill lane
+      column grow 1 gap 24
+        stack w 150 h 150
+          ellipse fill navy
+          text p.initials size 56 weight 700 color orange place center
+        text p.name size 72 weight 700 tracking -0.03 padding 16 0 0 0
+        tag p.role
+        text p.note size 44 leading 1.25 max_w 720
+  space
+  footer
+
+// 10 The ask
+slide padding 100 gap 40 fill navy color paper
+  notes "Two and a half million euros take us from fourteen brokers to a hundred and twenty in eighteen months."
+  notes "Then stop, and take questions."
+  title "We are raising €2.5 million for 18 months of runway." paper
+  space
+  stack
+    line at 28 25 w 1664 h 6 stroke steel 6 dash 2 22
+    row align between
+      column gap 28
+        ellipse w 56 h 56 fill paper
+        tag "Today" lane
+        figure "14 brokers" "€38,000 a month" paper 120 lane
+      column gap 28 align right
+        ellipse w 56 h 56 fill orange
+        tag "In 18 months" lane
+        figure "120 brokers" "€300,000 a month" orange 120 lane
+  space
+  footer lane
+
+// 11 Close
+slide padding 100 fill navy color paper
+  text "ruta" size 300 weight 900 tracking -0.05 leading 0.9
+  text "€2.5 million to reach 120 brokers." size 64 weight 500 max_w 1200 leading 1.15 padding 36 0 0 0
+  space
+  route 2 paper steel
+  row align between padding 40 0 0 0
+    tag "Thank you" lane
+    tag "Lucía Ferrer, Tomás Ribeiro" lane

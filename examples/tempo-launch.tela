@@ -1,0 +1,159 @@
+// Halde Tempo launch: nine slides, shown live.
+use "tempo-brand.tela"
+
+let days = range(1, 8)
+let upper_rooms = table
+  w  on
+  3  1
+  2  0
+  2  1
+let lower_rooms = table
+  w  on
+  2  0
+  2  0
+  3  1
+let bars = table
+  name            value
+  "On average"    23
+  "Best quarter"  31
+let nos = table
+  what
+  "camera"
+  "microphone"
+let states = table
+  word      caption
+  "Orange"  "Heating"
+  "White"   "Resting"
+  "Off"     "Nobody home"
+
+// 1 · Cover
+slide padding 110 120
+  row grow 1 gap 80
+    column grow 1 valign between
+      text "Halde" size 32 weight 500 tracking 0.2 upper
+      column gap 24
+        text "Tempo" size 280 weight 500 tracking -0.05 leading 0.9
+        text "The thermostat that learns." size 56 color stone
+      space h 40
+    device 760 place middle
+
+// 2 · Seven days
+slide padding 140 120 gap 40
+  title "Tempo learns your week in *7 days*."
+  row grow 1 align between valign middle
+    for i in days
+      column align center gap 28
+        ring (i / 7 * 100) orange sand 200 24
+        text "Day {i}" size 32 color stone
+  footer stone
+
+// 3 · Rooms in use
+slide padding 140 120 gap 56
+  title "Then it heats only the rooms in use."
+  column grow 1 gap 56
+    column grow 1 gap 16
+      row grow 1 gap 16
+        for r in upper_rooms
+          stack grow (r.w) radius 20 fill if(r.on == 1, #F9E1CC, sand)
+            if r.on == 1
+              ring 100 orange #F0C9A8 120 14 place center
+      row grow 1 gap 16
+        for r in lower_rooms
+          stack grow (r.w) radius 20 fill if(r.on == 1, #F9E1CC, sand)
+            if r.on == 1
+              ring 100 orange #F0C9A8 120 14 place center
+    row gap 80 valign middle
+      row gap 20 valign middle
+        rect w 48 h 32 radius 8 fill #F9E1CC
+        text "In use: heated" size 32
+      row gap 20 valign middle
+        rect w 48 h 32 radius 8 fill sand
+        text "Empty: resting" size 32
+  footer stone
+
+// 4 · Average saving
+slide padding 140 120
+  row grow 1 gap 110 valign middle
+    ring 23 orange sand 620 68
+      text "23%" size 190 weight 500 tracking -0.04 place center
+    column grow 1 gap 32
+      text "less gas, on average." size 88 weight 500 leading 1.05 tracking -0.02
+      text "Measured in 400 test homes over one winter." size 40 color stone leading 1.3
+  footer stone
+
+// 5 · Best quarter, with the photo
+slide padding 0
+  row grow 1
+    column grow 1 padding 140 110 gap 36 valign middle
+      text "31%" size 220 weight 500 tracking -0.04 leading 0.9
+      text "less gas in the best\nquarter of homes." size 52 leading 1.15
+      column gap 22 padding 24 0
+        for b in bars
+          column gap 10
+            text "{b.name}: {b.value}%" size 28 color stone
+            rect h 22 radius 11 w (b.value / 31 * 100)% fill if(b.value == 31, orange, ink)
+    stack grow 1
+      image "photos/solar-home.jpg"
+      rect fill #E9B98A opacity 0.16
+  footer stone 760
+
+// 6 · The ring, on dark
+slide padding 140 120 fill ink color linen gap 40
+  title "The ring shows the\ntemperature as light."
+  row grow 1 align between valign middle
+    column align center gap 36
+      ring 100 orange #3A3632 340 24
+      column align center gap 8
+        text "Orange" size 60 weight 500
+        text "Heating" size 36 color stone_dk
+    column align center gap 36
+      ring 100 #F6F2EA #3A3632 340 24
+      column align center gap 8
+        text "White" size 60 weight 500
+        text "Resting" size 36 color stone_dk
+    column align center gap 36
+      stack w 340 h 340
+        ellipse stroke #4A453F 4 dash 0 18
+      column align center gap 8
+        text "Off" size 60 weight 500
+        text "Nobody home" size 36 color stone_dk
+  footer stone_dk
+
+// 7 · Installation
+slide padding 140 120 gap 40
+  title "Easy to install, and it fits\nnearly every boiler."
+  row grow 1 gap 120 valign top
+    column w 760 gap 40
+      ring 25 orange sand 244 28
+      text "15 minutes" size 96 weight 500 tracking -0.02
+      text "to install." size 40 color stone
+    column grow 1 gap 40
+      grid 5 gap 12 w 628
+        for i in range(10)
+          ellipse w 116 h 116 fill if(i < 9, ink, sand)
+      text "9 of 10" size 96 weight 500 tracking -0.02
+      text "boilers sold in Europe since 2005 work with Tempo." size 40 color stone leading 1.3
+  footer stone
+
+// 8 · Privacy
+slide padding 140 120 fill sand
+  title "Everything it learns\nstays in the device."
+  column grow 1 gap 64 valign middle
+    for n in nos
+      row gap 64 valign middle
+        stack w 190 h 190
+          ellipse stroke ink 14
+          rect w 190 h 14 fill ink rotate -45 place center
+        text "No {n.what}." size 150 weight 500 tracking -0.03
+  footer stone
+
+// 9 · Price
+slide padding 140 120
+  row grow 1 gap 80
+    column grow 1 valign middle gap 36
+      text size 320 weight 500 tracking -0.05 leading 0.9
+        span "179"
+        span " euros" size 96 tracking -0.02
+      text "On sale 3 March 2027\nin 6 countries." size 56 leading 1.15
+    device 640 place middle
+  footer stone

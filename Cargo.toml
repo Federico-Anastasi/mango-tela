@@ -1,0 +1,75 @@
+[package]
+name = "mango-tela"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Tela, a language for slides, with its compiler and editor"
+repository = "https://github.com/Federico-Anastasi/mango-tela"
+readme = "README.md"
+
+[[bin]]
+name = "tela"
+path = "src/main.rs"
+
+[workspace]
+members = ["wasm"]
+exclude = [".claude"]
+
+[features]
+default = ["look", "mcp"]
+# The commands that show the slides or write a file that does: `png`, the editor (`serve`) and `build` (PDF,
+# PowerPoint). Without them `tela` checks and scores, for an agent that is to work from the compiler's words alone.
+look = ["serve"]
+# The editor's local server: it watches a folder and serves the interface, which `build.rs` builds with bun.
+serve = ["dep:tiny_http", "dep:notify"]
+# `tela mcp`: the tools over the Model Context Protocol, on stdio or streamable HTTP. It needs `look` because two of
+# its five tools draw slides and write files; without it the executable stays free of the async runtime too.
+mcp = ["look", "dep:rmcp", "dep:tokio", "dep:axum", "dep:base64", "dep:schemars", "dep:serde"]
+
+[dependencies]
+taffy = "0.15"
+cosmic-text = "0.19"
+krilla = "0.8"
+tiny_http = { version = "0.12", optional = true }
+notify = { version = "8", optional = true }
+serde_json = "1"
+serde = { version = "1", optional = true, features = ["derive"] }
+csv = "1"
+imagesize = "0.14"
+# The .pptx package; the deflate backend flate2 is already there for the PNG and PDF writers. A WebP picture goes in as a PNG,
+# which every PowerPoint opens.
+png = "0.18"
+image-webp = "0.2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# Reads a PowerPoint package's XML for `tela import`; already built for resvg.
+roxmltree = "0.21"
+ttf-parser = "0.25"
+# Draws the preview's SVG for `tela png`; 0.47 shares fontdb 0.23 with cosmic-text, so it takes the compiler's fonts.
+resvg = { version = "0.47", default-features = false, features = ["text", "raster-images"] }
+
+# The MCP server (`tela mcp`): rmcp is the protocol's official Rust SDK, axum serves its streamable HTTP service.
+rmcp = { version = "3.11", optional = true, features = ["server", "macros", "transport-io", "transport-streamable-http-server"] }
+tokio = { version = "1", optional = true, features = ["rt-multi-thread", "macros", "time", "sync", "net", "signal"] }
+axum = { version = "0.8", optional = true, default-features = false, features = ["http1", "tokio"] }
+base64 = { version = "0.22", optional = true }
+schemars = { version = "1", optional = true }
+
+[dev-dependencies]
+roxmltree = "0.21"
+
+# The WebAssembly module (`wasm/`): the release build, smaller rather than fastest to build.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The same module as `build.rs` makes it for a build that is not a release: quick to build again after a change.
+[profile.wasm-dev]
+inherits = "wasm"
+opt-level = 1
+lto = false
+codegen-units = 16
+incremental = true

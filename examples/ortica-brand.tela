@@ -1,0 +1,42 @@
+// The Ortica brand: cream page, nettle green blocks, charcoal text, tomato kept for prices and calls to action.
+let green = #2E5E3A
+let cream = #F3EBDD
+let tomato = #E3412B
+let charcoal = #222222
+let shade = mix(#2E5E3A, #000000, 0.18)
+
+deck page 1920 1080 font "Archivo" color charcoal fill cream accent green
+
+// Title of a content slide: always the same place and size, two lines at most, so the content below starts at the same height.
+def title(words)
+  text words font "Fraunces" weight 600 size 72 leading 1.05 max_w 1720 h 170
+
+def footer()
+  row at 100 960 w 1720 align between valign middle
+    text "ortica" font "Fraunces" weight 900 size 32 color green
+    text "Brand guide   {slide_number} / {slide_count}" size 22
+
+def logo(s, tint)
+  text "ortica" font "Fraunces" weight 900 size s color tint
+
+def label(words)
+  text words size 26 weight semibold upper tracking 0.12
+
+def yes(bg, ink)
+  row padding 8 26 fill bg radius 40
+    text "Yes" size 26 weight semibold upper tracking 0.12 color ink
+
+def no()
+  row padding 8 26 stroke charcoal 3 radius 40
+    text "No" size 26 weight semibold upper tracking 0.12
+
+// A stand-in for a photograph, drawn with plates seen from above.
+def photo()
+  stack clip radius 32 w 800 h 500 fill gradient(135, shade, mix(#2E5E3A, #F3EBDD, 0.45))
+    ellipse at 40 40 w 380 h 380 fill cream
+    ellipse at 80 80 w 300 h 300 stroke green 4
+    ellipse at 150 150 w 70 h 70 fill green
+    ellipse at 235 215 w 50 h 50 fill green
+    ellipse at 470 90 w 300 h 300 fill cream
+    ellipse at 540 170 w 140 h 140 fill green
+    content

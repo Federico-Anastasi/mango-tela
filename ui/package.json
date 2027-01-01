@@ -1,0 +1,21 @@
+{
+  "name": "mango-tela-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:chat": "vite build --config vite.chat.config.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test src"
+  },
+  "dependencies": {
+    "solid-js": "1.9.21"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.22",
+    "typescript": "5.8.2",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.4",
+    "vite-plugin-solid": "2.11.10"
+  }
+}

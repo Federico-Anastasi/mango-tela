@@ -1,0 +1,35 @@
+// Halde, Tempo: warm linen, ink, one orange ring of light.
+
+deck page 1920 1080 font "Space Grotesk" color #26231F fill #F3EFE7 accent #E0560F
+
+let ink = #26231F
+let linen = #F3EFE7
+let sand = #E4DDD0
+let stone = #6E675C
+let stone_dk = #A59E92
+let orange = #F0631B
+let disc = #FBF9F4
+
+def title(words)
+  text words size 88 weight 500 leading 1.05 tracking -0.02 max_w 1500
+
+def footer(tone, width = 1680)
+  row at 120 985 w width align between
+    text "Halde  Tempo" size 24 color tone
+    text "{slide_number} / {slide_count}" size 24 color tone
+
+// A ring filled to `share` percent; lines written under it go in the middle.
+def ring(share, tint, track, d, band)
+  stack w d h d
+    if share < 100
+      arc thick band fill track
+      arc to (share * 3.6) thick band fill tint shadow 36 0 alpha(tint, 0.45)
+    else
+      ellipse w (d - band) h (d - band) place center stroke tint band shadow 36 0 alpha(tint, 0.45)
+    content
+
+// The thermostat seen from the front: an off-white disc with its ring of light.
+def device(d)
+  stack w d h d
+    ellipse fill disc shadow 90 36 alpha(#26231F, 0.16)
+    ring 100 orange #EFE9DD (d * 0.8) (d * 0.045) place center

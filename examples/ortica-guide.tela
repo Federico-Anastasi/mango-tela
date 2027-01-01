@@ -1,0 +1,212 @@
+use "ortica-brand.tela"
+
+// 1 Cover
+slide fill green color cream padding 100
+  ellipse at 1050 200 w 1000 h 1000 fill shade
+  ellipse at 1190 340 w 720 h 720 stroke alpha(cream, 0.35) 3
+  logo 220 cream
+  space
+  text "Use the brand right, without asking." font "Fraunces" weight 600 size 72 leading 1.05 max_w 820
+  text "The Ortica brand guide, for the designers and agencies who work with it." size 34 leading 1.35 max_w 700 padding 36 0 0 0
+
+// 2 Name and tone
+slide padding 0
+  row grow 1
+    column w 760 fill green color cream padding 100 valign middle gap 20
+      logo 150 cream
+      text "Italian for nettle." size 40 weight semibold
+    column grow 1 padding 100 valign middle gap 44
+      label "Our tone"
+      text "Direct." font "Fraunces" weight 600 size 72
+      line stroke charcoal 2
+      text "A little cheeky." font "Fraunces" weight 600 size 72
+      line stroke charcoal 2
+      text "Never preachy\nabout food." font "Fraunces" weight 600 size 72 leading 1.05
+
+// 3 Voice
+slide padding 80 100 160 100 gap 30
+  title "What it sounds like"
+  row grow 1 gap 40
+    column grow 1 fill green color cream radius 40 padding 60 gap 20
+      yes cream green place left
+      space
+      text "Greens,\nnot guilt." font "Fraunces" weight 600 size 84 leading 1.05
+    column grow 1 stroke charcoal 3 radius 40 padding 60 gap 20
+      no place left
+      space
+      text "Save the planet\none bite at a time." font "Fraunces" weight 600 size 84 leading 1.05 strike
+  footer
+
+// 4 Colours
+let palette = table
+  name        paint     ink       hex        share  role
+  "Cream"     #F3EBDD   #222222   "#F3EBDD"  60     "The page. Backgrounds."
+  "Nettle green"  #2E5E3A   #F3EBDD   "#2E5E3A"  25     "The brand. Blocks, logo."
+  "Charcoal"  #222222   #F3EBDD   "#222222"  10     "Text."
+  "Tomato"    #E3412B   #F3EBDD   "#E3412B"  5      "Prices and calls to\naction only."
+slide padding 80 100 160 100 gap 30
+  title "Four colours, in these proportions"
+  row h 230 clip radius 40 stroke charcoal 3
+    for c in palette
+      column w 0 grow c.share fill c.paint padding 0 0 26 22 valign bottom
+        text "{c.share}%" size 40 weight semibold color c.ink
+  row gap 60 padding 50 0 0 0
+    for c in palette
+      column grow 1 gap 10
+        ellipse w 90 h 90 fill c.paint stroke charcoal 2
+        text c.name font "Fraunces" weight 600 size 40 padding 16 0 0 0
+        text c.hex size 30 weight semibold
+        text c.role size 30 leading 1.3
+  footer
+
+// 5 Tomato
+slide padding 80 100 160 100 gap 30
+  title "Tomato is for prices and calls to action.\nNothing else."
+  row grow 1 gap 120
+    column grow 1 gap 20
+      label "Prices"
+      column grow 1 valign middle gap 26
+        row gap 100 valign bottom
+          text "12" size 300 weight semibold color tomato leading 0.9
+          text "€12.00" size 110 weight semibold leading 0.9 strike
+        text "Written 12, never €12.00" size 30
+    column grow 1 gap 20
+      label "Calls to action"
+      column grow 1 valign middle gap 26 align left
+        row padding 44 110 fill tomato radius 80
+          text "Order now" size 72 weight semibold color cream
+        text "A button is tomato" size 30
+  footer
+
+// 6 Type
+let faces = table
+  spec            role                family      weight  size  sample
+  "Fraunces 900"  "Headlines and logo"  "Fraunces"  900     72    "Greens, not guilt."
+  "Fraunces 600"  "Headlines"           "Fraunces"  600     72    "Greens, not guilt."
+  "Archivo 600"   "Text, emphasis"      "Archivo"   600     40    "Direct, a little cheeky, never preachy about food."
+  "Archivo 400"   "Text"                "Archivo"   400     40    "Direct, a little cheeky, never preachy about food."
+slide padding 80 100 160 100 gap 30
+  title "Fraunces for headlines, Archivo for text"
+  table [3, 8] valign middle
+    for f in faces
+      row
+        column padding 30 0 gap 4
+          text f.spec size 30 weight semibold
+          text f.role size 26
+        text f.sample font f.family weight f.weight size f.size padding 30 0 leading 1.1
+      line stroke charcoal 2
+  footer
+
+// 7 Two headline sizes
+slide padding 80 100 160 100 gap 30
+  title "Never more than two headline sizes on one page"
+  row grow 1 gap 120 valign middle
+    column gap 28
+      yes green cream place left
+      column w 800 h 440 stroke charcoal 3 radius 24 padding 50 gap 22
+        rect w 420 h 44 radius 6 fill charcoal
+        rect w 280 h 24 radius 6 fill charcoal
+        space h 10
+        rect w 580 h 12 radius 6 fill alpha(charcoal, 0.3)
+        rect w 540 h 12 radius 6 fill alpha(charcoal, 0.3)
+        rect w 480 h 12 radius 6 fill alpha(charcoal, 0.3)
+      text "A headline and a sub-head." size 30
+    column gap 28
+      no place left
+      column w 800 h 440 stroke charcoal 3 radius 24 padding 50 gap 22
+        rect w 500 h 64 radius 6 fill charcoal
+        rect w 360 h 40 radius 6 fill charcoal
+        rect w 240 h 22 radius 6 fill charcoal
+        space h 10
+        rect w 580 h 12 radius 6 fill alpha(charcoal, 0.3)
+        rect w 540 h 12 radius 6 fill alpha(charcoal, 0.3)
+      text "A third size is one too many." size 30
+  footer
+
+// 8 Logo
+slide padding 80 100 160 100 gap 30
+  title "The logo is a word: ortica"
+  row grow 1 gap 60
+    list w 480 place middle gap 36 24 size 36 marker "–"
+      text "Fraunces Black"
+      text "Always lowercase"
+      text "Always green or cream"
+    stack grow 1 fill green radius 40
+      logo 140 cream place center
+      text "Cream on green" size 26 color cream place bottom_left padding 36
+    stack grow 1 stroke charcoal 3 radius 40
+      logo 140 green place center
+      text "Green on cream" size 26 place bottom_left padding 36
+  footer
+
+// 9 Logo on photos
+slide padding 80 100 160 100 gap 30
+  title "On a photo, the logo sits on a green band"
+  row grow 1 gap 120 valign middle
+    column gap 24
+      photo
+        row at 0 350 w 800 h 150 fill green valign middle padding 0 40
+          logo 90 cream
+      row gap 20 valign middle
+        yes green cream
+        text "Cream logo on a green band" size 30
+    column gap 24
+      photo
+        logo 90 cream place bottom_right padding 0 40 30 0
+      row gap 20 valign middle
+        no
+        text "Logo straight on the photo" size 30
+  text "The pictures are drawn with shapes: they stand in for photos." size 24 place left
+  footer
+
+// 10 Photo rules
+slide padding 80 100 160 100 gap 30
+  title "Photos: food from above, in daylight, no faces"
+  row grow 1 gap 80 valign middle
+    column grow 1 align center gap 20
+      stack w 380 h 380
+        ellipse w 380 h 380 fill green
+        ellipse at 60 60 w 260 h 260 fill cream
+        ellipse at 95 95 w 190 h 190 stroke green 4
+        ellipse at 140 150 w 50 h 50 fill green
+        ellipse at 205 190 w 36 h 36 fill green
+        ellipse at 165 215 w 30 h 30 fill green
+      text "Food from above" font "Fraunces" weight 600 size 40 padding 20 0 0 0
+      text "The camera looks straight down at the plate." size 30 align center max_w 440 leading 1.3
+    column grow 1 align center gap 20
+      stack w 380 h 380
+        ellipse w 380 h 380 fill green
+        ellipse at 135 135 w 110 h 110 fill cream
+        for k in range(8)
+          rect at (183 + 105 * sin(k * 45)) (167 - 105 * cos(k * 45)) w 14 h 46 radius 7 fill cream rotate (k * 45)
+      text "Daylight" font "Fraunces" weight 600 size 40 padding 20 0 0 0
+      text "Light from the day, not from a lamp." size 30 align center max_w 440 leading 1.3
+    column grow 1 align center gap 20
+      stack w 380 h 380
+        ellipse w 380 h 380 fill green
+        ellipse at 105 105 w 170 h 170 stroke cream 7
+        ellipse at 145 150 w 22 h 22 fill cream
+        ellipse at 193 150 w 22 h 22 fill cream
+        ellipse at 55 55 w 270 h 270 stroke cream 12
+        poly [[0, 0], [1, 1]] at 90 90 w 200 h 200 stroke cream 12
+      text "No faces" font "Fraunces" weight 600 size 40 padding 20 0 0 0
+      text "No person's face anywhere in the frame." size 30 align center max_w 440 leading 1.3
+  footer
+
+// 11 Checklist
+slide fill green color cream padding 80 100 100 100 gap 30
+  ellipse at 1130 480 w 800 h 800 fill cream
+  title "Before you send it"
+  column grow 1 valign middle
+    list gap 28 24 size 38 marker "–" w 960
+      text "Cream, green, charcoal, tomato: 60, 25, 10, 5."
+      text "Tomato only for prices and calls to action."
+      text "Fraunces for headlines, Archivo for text."
+      text "No more than two headline sizes on a page."
+      text "The logo: ortica, lowercase, green or cream."
+      text "On a photo, the logo sits on a green band."
+      text "Photos: food from above, daylight, no faces."
+      text "Prices: 12, never €12.00."
+  column at 1250 700 w 560 align center gap 8
+    logo 130 green
+    text "Greens, not guilt." font "Fraunces" weight 600 size 40 color green
